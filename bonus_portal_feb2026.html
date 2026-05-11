@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Operator Bonus Portal — February 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0e1a;--surface:#111827;--surface2:#1a2235;--border:#1e2d45;--accent:#00d4aa;--accent2:#3b82f6;--accent3:#f59e0b;--text:#e8edf5;--muted:#6b7fa3;--error:#ef4444;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,212,170,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,170,.03) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0;}
+.wrap{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:24px 16px;min-height:100vh;display:flex;flex-direction:column;}
+.hdr{text-align:center;margin-bottom:28px;animation:fadeDown .6s ease both;}
+.logo{display:inline-block;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-family:'Space Mono',monospace;font-size:12px;font-weight:700;letter-spacing:3px;margin-bottom:10px;}
+.hdr h1{font-size:25px;font-weight:600;}
+.badge{display:inline-block;margin-top:8px;font-family:'Space Mono',monospace;font-size:11px;color:var(--accent);background:rgba(0,212,170,.1);border:1px solid rgba(0,212,170,.2);padding:4px 12px;border-radius:20px;letter-spacing:2px;}
+.tabs{display:flex;gap:8px;margin-bottom:20px;animation:fadeUp .5s .1s ease both;}
+.tab{flex:1;padding:10px;background:var(--surface);border:1px solid var(--border);border-radius:10px;color:var(--muted);font-size:13px;font-weight:500;cursor:pointer;text-align:center;transition:all .2s;}
+.tab.active{background:rgba(0,212,170,.1);border-color:var(--accent);color:var(--accent);}
+.tab-content{display:none;animation:fadeUp .4s ease both;}
+.tab-content.active{display:block;}
+.instr{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--accent2);border-radius:12px;padding:16px 18px;margin-bottom:20px;}
+.instr h3{font-size:11px;font-weight:600;color:var(--accent2);text-transform:uppercase;letter-spacing:2px;margin-bottom:10px;}
+.instr ol{padding-left:18px;}
+.instr li{font-size:13px;color:var(--muted);line-height:1.7;}
+.instr li strong{color:var(--text);}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;}
+.fg{margin-bottom:16px;}
+label{display:block;font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:2px;margin-bottom:7px;}
+input{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:13px 16px;color:var(--text);font-family:'Space Mono',monospace;font-size:14px;outline:none;transition:all .2s;-webkit-appearance:none;}
+input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,212,170,.1);}
+input::placeholder{color:var(--muted);opacity:.4;}
+.btn{width:100%;padding:15px;background:linear-gradient(135deg,var(--accent),#00b894);border:none;border-radius:10px;color:#0a0e1a;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:all .2s;margin-top:6px;}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(0,212,170,.3);}
+.err{display:none;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);border-radius:8px;padding:11px;margin-top:12px;font-size:13px;color:var(--error);text-align:center;}
+.res{display:none;animation:fadeUp .5s ease both;}
+.res-hdr{background:linear-gradient(135deg,var(--surface),var(--surface2));border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:16px;padding:20px;margin-bottom:14px;}
+.op-name{font-size:21px;font-weight:600;margin-bottom:3px;}
+.op-role{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:1px;}
+.total-box{margin-top:14px;background:rgba(0,212,170,.1);border:1px solid rgba(0,212,170,.25);border-radius:12px;padding:13px 16px;display:flex;justify-content:space-between;align-items:center;}
+.total-box .lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;}
+.total-box .amt{font-family:'Space Mono',monospace;font-size:23px;font-weight:700;color:var(--accent);}
+.contrib{margin-top:10px;border-radius:12px;overflow:hidden;border:1px solid var(--border);}
+.crow{display:flex;justify-content:space-between;padding:10px 14px;font-size:13px;border-bottom:1px solid var(--border);}
+.crow:last-child{border-bottom:none;}
+.crow .cl{color:var(--muted);}
+.crow .ca{font-family:'Space Mono',monospace;font-weight:700;}
+.cc{background:rgba(59,130,246,.08);} .cc .ca{color:var(--accent2);}
+.cy{background:rgba(245,158,11,.08);} .cy .ca{color:var(--accent3);}
+.ct{background:rgba(0,212,170,.08);} .ct .ca{color:var(--accent);}
+.sec-title{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:2px;margin:18px 0 8px;}
+.bitem{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:13px 14px;margin-bottom:7px;display:flex;align-items:center;transition:border-color .2s;}
+.bitem:hover{border-color:rgba(0,212,170,.2);}
+.bicon{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;margin-right:11px;flex-shrink:0;}
+.binfo{flex:1;}
+.bname{font-size:13px;font-weight:500;margin-bottom:2px;}
+.bdesc{font-size:11px;color:var(--muted);line-height:1.4;}
+.bamt{text-align:right;margin-left:10px;}
+.busd{font-family:'Space Mono',monospace;font-size:12px;color:var(--muted);margin-bottom:1px;}
+.bghs{font-family:'Space Mono',monospace;font-size:15px;font-weight:700;color:var(--accent3);}
+.dim{opacity:.35;}
+.dim .bghs{color:var(--muted);}
+.fnote{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.25);border-radius:10px;padding:11px 13px;margin-top:10px;font-size:12px;color:var(--accent3);line-height:1.6;}
+.rate{text-align:center;font-size:11px;color:var(--muted);margin-top:14px;font-family:'Space Mono',monospace;}
+.btn-back{width:100%;padding:13px;background:transparent;border:1px solid var(--border);border-radius:10px;color:var(--muted);font-size:14px;cursor:pointer;transition:all .2s;margin-top:18px;}
+.btn-back:hover{border-color:var(--accent);color:var(--accent);}
+/* Scale table */
+.scale-wrap{overflow-x:auto;margin-top:10px;}
+table{width:100%;border-collapse:collapse;font-size:11px;font-family:'Space Mono',monospace;}
+th{background:#1F4E79;color:#fff;padding:7px 5px;text-align:center;border:1px solid #1e2d45;white-space:nowrap;}
+td{padding:6px 4px;text-align:center;border:1px solid #1e2d45;color:var(--text);}
+.s-hdr{background:#0a3060;color:#fff;font-weight:700;}
+.s-low{background:#1a2a1a;}
+.s-mid{background:#1a3020;}
+.s-hi{background:#0d4020;}
+.scale-note{font-size:12px;color:var(--muted);line-height:1.6;margin-top:12px;padding:12px;background:var(--surface);border-radius:10px;border:1px solid var(--border);}
+.footer{text-align:center;margin-top:auto;padding-top:28px;font-size:11px;color:var(--muted);opacity:.4;font-family:'Space Mono',monospace;}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hdr">
+    <div class="logo">⬡ BONUS PORTAL</div>
+    <h1>Your February Bonus</h1>
+    <span class="badge">FEBRUARY 2026</span>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab('login')">🔐 My Bonus</div>
+    <div class="tab" onclick="switchTab('scale')">📈 Bonus Scale</div>
+  </div>
+
+  <!-- LOGIN TAB -->
+  <div class="tab-content active" id="tab-login">
+    <div id="loginSection">
+      <div class="instr">
+        <h3>📋 How to check your bonus</h3>
+        <ol>
+          <li>Enter your <strong>operator login</strong> (e.g. gh_ramatu_janfaru)</li>
+          <li>Enter your <strong>PIN</strong> — last <strong>4 digits</strong> of your bank account</li>
+          <li>Tap <strong>"View My Bonus"</strong></li>
+          <li>Only <strong>you</strong> can see your results</li>
+        </ol>
+      </div>
+      <div class="card">
+        <div class="fg">
+          <label>Operator Login</label>
+          <input type="text" id="loginInput" placeholder="gh_your_login" autocomplete="off" autocapitalize="none" spellcheck="false">
+        </div>
+        <div class="fg">
+          <label>PIN (last 4 digits of bank account)</label>
+          <input type="password" id="pinInput" placeholder="••••" maxlength="4" inputmode="numeric">
+        </div>
+        <button class="btn" onclick="checkBonus()">View My Bonus →</button>
+        <div class="err" id="errMsg">❌ Login or PIN is incorrect. Please try again.</div>
+      </div>
+    </div>
+
+    <div class="res" id="resSection">
+      <div class="res-hdr">
+        <div class="op-name" id="rName"></div>
+        <div class="op-role" id="rRole"></div>
+        <div class="total-box">
+          <div class="lbl">Total Bonus</div>
+          <div><span class="amt" id="rTotal"></span> <span style="font-size:13px;color:var(--muted)">GHS</span></div>
+        </div>
+        <div class="contrib" id="contribBox" style="display:none">
+          <div class="crow cc"><span class="cl">🏢 Company allocated</span><span class="ca" id="cCompany"></span></div>
+          <div class="crow cy"><span class="cl">👤 Manager topped up</span><span class="ca" id="cYou"></span></div>
+          <div class="crow ct"><span class="cl">✅ Your total bonus</span><span class="ca">900.00 GHS</span></div>
+        </div>
+      </div>
+      <div class="sec-title">Bonus Breakdown</div>
+      <div id="bonusItems"></div>
+      <div class="fnote" id="fnote" style="display:none">⭐ Your guaranteed bonus is <strong>900 GHS</strong>. The breakdown above shows how much the company allocated and how much your manager personally added.</div>
+      <div class="rate" id="rRate"></div>
+      <button class="btn-back" onclick="goBack()">← Back to Login</button>
+    </div>
+  </div>
+
+  <!-- SCALE TAB -->
+  <div class="tab-content" id="tab-scale">
+    <div class="card" style="padding:16px">
+      <div style="font-size:13px;color:var(--muted);margin-bottom:14px;line-height:1.6;">
+        Your <strong style="color:var(--text)">Performance Bonus</strong> is calculated based on two factors:<br>
+        📊 <strong style="color:var(--accent)">Your redemption %</strong> — how many of your paid orders were actually redeemed by customers<br>
+        💰 <strong style="color:var(--accent)">Average check</strong> — the average order value in your team
+      </div>
+      <div class="scale-wrap">
+        <table id="scaleTable"></table>
+      </div>
+      <div class="scale-note">
+        💡 <strong>Example:</strong> If your redemption is 55% and avg check is $112 → your rate is <strong>$0.65 per paid order</strong>.<br><br>
+        🎯 <strong>Want to earn more?</strong> Focus on increasing your redemption rate — each 5% step adds $0.05 per order to your bonus rate!
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">Confidential · February 2026 · Internal Use Only</div>
+</div>
+
+<script>
+const R=10.9434, C30=(30*R)/7;
+const ops={
+  "gh_daniel_kumadi":          {n:"DANIEL KUMADI",r:"Manager",p:"1832",f:false,b:{senior:{u:298.35,d:"Manager scale bonus — overall team performance"},main:{u:0,d:"Performance bonus"},wa:{u:0,d:"WhatsApp sales bonus"},rs:{u:0,d:"RS bonus — repeated sales: cancelled resale & buyout resale"},cs:{u:0,d:"CS bonus — crosssell sales of additional products (Gentix CS)"}}},
+  "gh_sheila_tamale":          {n:"SHEILA TAMAKLOE",r:"Senior Operator",p:"7556",f:false,b:{senior:{u:298.35,d:"Senior Operator bonus — 1,105 paid orders, 54.24% redemption, avg check $123"},main:{u:0,d:"Performance bonus"},wa:{u:0,d:"WhatsApp sales bonus"},rs:{u:0,d:"RS bonus — repeated sales: cancelled resale & buyout resale"},cs:{u:0,d:"CS bonus — crosssell sales of additional products (Gentix CS)"}}},
+  "gh_doris_naa_adoley_kpakpo":{n:"DORIS NAA ADOLEY KPAKPO",r:"Quality Control Operator",p:"7886",f:true,b:{main:{u:2.1,d:"Performance bonus: 100% redemption, avg check $109.95"},wa:{u:0,d:"WhatsApp sales bonus"},rs:{u:0,d:"RS bonus — repeated sales: cancelled resale & buyout resale"},cs:{u:0,d:"CS bonus — crosssell sales of additional products (Gentix CS)"}}},
+  "gh_philipa_quainoo":        {n:"PHILIPPA QUAINOO",r:"Quality Control Operator",p:"3684",f:true,b:{main:{u:24.3,d:"Performance bonus: 50.94% redemption, avg check $130.98"},wa:{u:0,d:"WhatsApp sales bonus"},rs:{u:4.8,d:"RS bonus — repeated sales: cancelled resale & buyout resale"},cs:{u:0,d:"CS bonus — crosssell sales of additional products (Gentix CS)"}}},
+  "gh_nana_oye_ansah":         {n:"BOATEMAA OYE ANSAH",r:"Quality Control Operator",p:"3669",f:true,b:{main:{u:0,d:"Performance bonus"},wa:{u:0,d:"WhatsApp sales bonus"},rs:{u:0,d:"RS bonus — repeated sales: cancelled resale & buyout resale"},cs:{u:0,d:"CS bonus — crosssell sales of additional products (Gentix CS)"}}},
+  "gh_grace_asmah":            {n:"GRACE ASMAH",r:"Quality Control Operator",p:"0996",f:true,b:{main:{u:0,d:"Performance bonus"},wa:{u:0,d:"WhatsApp sales bonus"},rs:{u:0,d:"RS bonus — repeated sales: cancelled resale & buyout resale"},cs:{u:0,d:"CS bonus — crosssell sales of additional products (Gentix CS)"}}},
+  "gh_christable_agyapong":    {n:"CHRISTABEL AFUA KONADU",r:"Incoming Call Operator",p:"8978",f:true,b:{main:{u:0,d:"Performance bonus: 0% redemption this period"},wa:{u:0,d:"WhatsApp sales bonus"},rs:{u:0,d:"RS bonus — repeated sales: cancelled resale & buyout resale"},cs:{u:0,d:"CS bonus — crosssell sales of additional products (Gentix CS)"}}},
+  "gh_aboroso":                {n:"ABOROSO MAAME ESI MARY",r:"IT Operator / Bad Ads",p:"3125",f:true,b:{main:{u:0,d:"Performance bonus"},wa:{u:0,d:"WhatsApp sales bonus"},rs:{u:0,d:"RS bonus — repeated sales: cancelled resale & buyout resale"},cs:{u:0,d:"CS bonus — crosssell sales of additional products (Gentix CS)"}}},
+  "gh_ruth_taylor":            {n:"RUTH TAYLOR",r:"Feedback Operator",p:"1591",f:true,b:{main:{u:0,d:"Performance bonus"},wa:{u:0,d:"WhatsApp sales bonus"},rs:{u:0,d:"RS bonus — repeated sales: cancelled resale & buyout resale"},cs:{u:0,d:"CS bonus — crosssell sales of additional products (Gentix CS)"}}},
+  "gh_oppong_perpetual_kakra": {n:"PERPETUAL KAKRA OPPONG",r:"Operator",p:"8981",f:false,b:{main:{u:76.5,d:"Performance bonus: 58.44% redemption, avg check $119.75, rank #4"},wa:{u:6.4,d:"WhatsApp sales bonus — redeemed orders"},rs:{u:4.8,d:"RS bonus — repeated sales: cancelled resale & buyout resale"},cs:{u:0,d:"CS bonus — crosssell sales of additional products (Gentix CS)"}}},
+  "gh_doris_quaynor":          {n:"DORIS QUAYNOR",r:"Operator",p:"9525",f:false,b:{main:{u:65.7,d:"Performance bonus: 51.05% redemption, avg check $137.90, rank #6"},wa:{u:0,d:"WhatsApp sales bonus"},rs:{u:5.6,d:"RS bonus — repeated sales: cancelled resale & buyout resale"},cs:{u:0.5,d:"CS bonus — crosssell sales of additional products (Gentix CS)"}}},
+  "gh_rosina_allotey":         {n:"ROSINA ALLOTEY",r:"Operator",p:"3673",f:false,b:{main:{u:62.4,d:"Performance bonus: 50.65% redemption, avg check $119.59, rank #8"},wa:{u:0,d:"WhatsApp sales bonus"},rs:{u:8.0,d:"RS bonus — repeated sales: cancelled resale & buyout resale"},cs:{u:3.0,d:"CS bonus — crosssell sales of additional products (Gentix CS)"}}},
+  "gh_phyllis_anang":          {n:"PHYLISS ANANG",r:"Operator",p:"3670",f:false,b:{main:{u:45.6,d:"Performance bonus: 56.30% redemption, avg check $108.55, rank #10"},wa:{u:0,d:"WhatsApp sales bonus"},rs:{u:4.0,d:"RS bonus — repeated sales: cancelled resale & buyout resale"},cs:{u:0,d:"CS bonus — crosssell sales of additional products (Gentix CS)"}}},
+  "gh_jennier_adwoa_dufie":    {n:"JENNIFER BOATENG",r:"Operator",p:"6836",f:false,b:{main:{u:52.5,d:"Performance bonus: 57.69% redemption, avg check $112.43, rank #9"},wa:{u:0,d:"WhatsApp sales bonus"},rs:{u:0,d:"RS bonus — repeated sales: cancelled resale & buyout resale"},cs:{u:0,d:"CS bonus — crosssell sales of additional products (Gentix CS)"}}},
+  "gh_edwina_allotey":         {n:"EDWINA ALLOTEY",r:"Operator",p:"3683",f:false,b:{main:{u:0,d:"Performance bonus: 40.38% redemption this period"},wa:{u:0,d:"WhatsApp sales bonus"},rs:{u:8.0,d:"RS bonus — repeated sales: cancelled resale & buyout resale"},cs:{u:0,d:"CS bonus — crosssell sales of additional products (Gentix CS)"}}},
+  "gh_sawyer_julet":           {n:"JUILET SAWYER",r:"Operator",p:"3672",f:false,b:{main:{u:62.25,d:"Performance bonus: 53.90% redemption, avg check $116.39, rank #7"},wa:{u:0,d:"WhatsApp sales bonus"},rs:{u:2.4,d:"RS bonus — repeated sales: cancelled resale & buyout resale"},cs:{u:1.5,d:"CS bonus — crosssell sales of additional products (Gentix CS)"}}},
+  "gh_janet_tempong":          {n:"JANET ATSWEE TEMPONG",r:"Operator",p:"3671",f:false,b:{main:{u:73.6,d:"Performance bonus: 57.14% redemption, avg check $117.37, rank #3"},wa:{u:1.2,d:"WhatsApp sales bonus — redeemed orders"},rs:{u:26.4,d:"RS bonus — repeated sales: cancelled resale & buyout resale"},cs:{u:0,d:"CS bonus — crosssell sales of additional products (Gentix CS)"}}},
+  "gh_jennifer_gasu":          {n:"JENNIFER GASU",r:"Operator",p:"3682",f:false,b:{main:{u:78.3,d:"Performance bonus: 51.18% redemption, avg check $123.03, rank #5"},wa:{u:0,d:"WhatsApp sales bonus"},rs:{u:7.2,d:"RS bonus — repeated sales: cancelled resale & buyout resale"},cs:{u:0,d:"CS bonus — crosssell sales of additional products (Gentix CS)"}}},
+  "gh_ramatu_janfaru":         {n:"RAMATU JANFARU",r:"Operator",p:"3677",f:false,b:{main:{u:85.5,d:"Performance bonus: 54.29% redemption, avg check $134.02 — 🏆 Rank #1!"},wa:{u:0.4,d:"WhatsApp sales bonus — redeemed orders"},rs:{u:32.0,d:"RS bonus — repeated sales: cancelled resale & buyout resale"},cs:{u:0,d:"CS bonus — crosssell sales of additional products (Gentix CS)"}}},
+  "gh_atanga_issaka_rahinatu": {n:"ATANGA ISSAKA RALINATU",r:"Operator",p:"3674",f:false,b:{main:{u:19.8,d:"Performance bonus: 46.48% redemption, avg check $112.33, rank #13"},wa:{u:0,d:"WhatsApp sales bonus"},rs:{u:20.8,d:"RS bonus — repeated sales: cancelled resale & buyout resale"},cs:{u:0,d:"CS bonus — crosssell sales of additional products (Gentix CS)"}}},
+  "gh_queen_euphemia":         {n:"QUEEN EUPHEMIA",r:"Operator",p:"9825",f:false,b:{main:{u:0,d:"Performance bonus"},wa:{u:0,d:"WhatsApp sales bonus"},rs:{u:0,d:"RS bonus — repeated sales: cancelled resale & buyout resale"},cs:{u:0,d:"CS bonus — crosssell sales of additional products (Gentix CS)"}}},
+  "gh_ocquaye_erica_norley":   {n:"ERICA OCQUAYE",r:"Operator",p:"9850",f:false,b:{main:{u:0,d:"Performance bonus"},wa:{u:0,d:"WhatsApp sales bonus"},rs:{u:0,d:"RS bonus — repeated sales: cancelled resale & buyout resale"},cs:{u:0,d:"CS bonus — crosssell sales of additional products (Gentix CS)"}}},
+  "gh_nana_akosua_ampnsah":    {n:"NANA AKOSUA AMPONSAH",r:"Operator",p:"8142",f:false,b:{main:{u:0,d:"Performance bonus"},wa:{u:0,d:"WhatsApp sales bonus"},rs:{u:0,d:"RS bonus — repeated sales: cancelled resale & buyout resale"},cs:{u:0,d:"CS bonus — crosssell sales of additional products (Gentix CS)"}}},
+  "gh__collen_tahoe":          {n:"COLLEEN TAGOE",r:"Operator",p:"5649",f:false,b:{main:{u:0,d:"Performance bonus"},wa:{u:0,d:"WhatsApp sales bonus"},rs:{u:0,d:"RS bonus — repeated sales: cancelled resale & buyout resale"},cs:{u:0,d:"CS bonus — crosssell sales of additional products (Gentix CS)"}}},
+  "gh_charlotte_sackey":       {n:"CHARLOTTESACKEY OTSE",r:"Operator",p:"9569",f:false,b:{main:{u:0,d:"Performance bonus"},wa:{u:0,d:"WhatsApp sales bonus"},rs:{u:0,d:"RS bonus — repeated sales: cancelled resale & buyout resale"},cs:{u:0,d:"CS bonus — crosssell sales of additional products (Gentix CS)"}}},
+};
+const lbls={
+  senior:{i:"⭐",n:"Senior / Manager Bonus"},
+  main:  {i:"📊",n:"Performance Bonus"},
+  wa:    {i:"💬",n:"WhatsApp Sales Bonus"},
+  rs:    {i:"🔄",n:"RS Bonus"},
+  cs:    {i:"🎯",n:"CS Bonus"},
+};
+
+function switchTab(t){
+  document.querySelectorAll('.tab').forEach((el,i)=>el.classList.toggle('active',['login','scale'][i]===t));
+  document.querySelectorAll('.tab-content').forEach(el=>el.classList.remove('active'));
+  document.getElementById('tab-'+t).classList.add('active');
+}
+
+function checkBonus(){
+  const login=document.getElementById('loginInput').value.trim().toLowerCase();
+  const pin=document.getElementById('pinInput').value.trim();
+  const err=document.getElementById('errMsg');
+  err.style.display='none';
+  if(!login||!pin){err.textContent='⚠️ Please enter both your login and PIN.';err.style.display='block';return;}
+  const op=ops[login];
+  if(!op||op.p!==pin){err.textContent='❌ Login or PIN is incorrect. Please check and try again.';err.style.display='block';return;}
+  showResults(op);
+}
+
+function showResults(op){
+  let totalU=0;
+  Object.values(op.b).forEach(b=>totalU+=(b.u||0));
+  let compG=totalU*R;
+  if(op.f) compG+=C30;
+  const totalG=op.f?900:compG;
+  const myTop=op.f?Math.max(0,900-compG):0;
+
+  document.getElementById('rName').textContent=op.n;
+  document.getElementById('rRole').textContent=op.r;
+  document.getElementById('rTotal').textContent=totalG.toFixed(2);
+  document.getElementById('rRate').textContent='Exchange rate: 1 USD = '+R+' GHS';
+
+  const cb=document.getElementById('contribBox');
+  if(op.f){
+    cb.style.display='block';
+    document.getElementById('cCompany').textContent=compG.toFixed(2)+' GHS';
+    document.getElementById('cYou').textContent=myTop.toFixed(2)+' GHS';
+    document.getElementById('fnote').style.display='block';
+  } else {
+    cb.style.display='none';
+    document.getElementById('fnote').style.display='none';
+  }
+
+  const cont=document.getElementById('bonusItems');
+  cont.innerHTML='';
+  Object.entries(op.b).forEach(([k,b])=>{
+    const l=lbls[k]; if(!l) return;
+    const g=b.u*R, has=b.u>0;
+    const d=document.createElement('div');
+    d.className='bitem'+(has?'':' dim');
+    d.innerHTML=`<div class="bicon" style="background:${has?'rgba(0,212,170,.1)':'rgba(255,255,255,.03)'}">${l.i}</div><div class="binfo"><div class="bname">${l.n}</div><div class="bdesc">${b.d}</div></div><div class="bamt"><div class="busd">${has?'$'+b.u.toFixed(2):'—'}</div><div class="bghs">${has?g.toFixed(2):'0.00'} <span style="font-size:10px;color:var(--muted)">GHS</span></div></div>`;
+    cont.appendChild(d);
+  });
+  if(op.f){
+    const d1=document.createElement('div');d1.className='bitem';
+    d1.innerHTML=`<div class="bicon" style="background:rgba(59,130,246,.1)">🚚</div><div class="binfo"><div class="bname">Courier Services Bonus</div><div class="bdesc">Company allocation: 36ty Courier + SkySap ($30 total ÷ 7 staff)</div></div><div class="bamt"><div class="busd">$${(C30/R).toFixed(2)}</div><div class="bghs">${C30.toFixed(2)} <span style="font-size:10px;color:var(--muted)">GHS</span></div></div>`;
+    cont.appendChild(d1);
+    if(myTop>0){
+      const d2=document.createElement('div');d2.className='bitem';
+      d2.innerHTML=`<div class="bicon" style="background:rgba(245,158,11,.1)">👤</div><div class="binfo"><div class="bname">Manager Personal Top-Up</div><div class="bdesc">Your manager personally contributed to guarantee your 900 GHS bonus</div></div><div class="bamt"><div class="busd">—</div><div class="bghs">${myTop.toFixed(2)} <span style="font-size:10px;color:var(--muted)">GHS</span></div></div>`;
+      cont.appendChild(d2);
+    }
+  }
+  document.getElementById('loginSection').style.display='none';
+  document.getElementById('resSection').style.display='block';
+  window.scrollTo(0,0);
+}
+
+function goBack(){
+  document.getElementById('resSection').style.display='none';
+  document.getElementById('loginSection').style.display='block';
+  document.getElementById('pinInput').value='';
+  document.getElementById('errMsg').style.display='none';
+}
+
+// Build scale table
+const checks=[100,102,104,106,108,110,112,114,116,118,120,122];
+const reds=[45,50,55,60,65,70,75,80,85,90,95,100];
+const tbl=document.getElementById('scaleTable');
+let html='<tr><th>Redemp %</th>';
+checks.forEach(c=>html+=`<th>$${c}</th>`);
+html+='</tr>';
+reds.forEach(red=>{
+  html+=`<tr><td class="s-hdr">${red}%</td>`;
+  checks.forEach(chk=>{
+    const rate=+(0.30+((red-45)/5)*0.05+((chk-100)/2)*0.05).toFixed(2);
+    const cls=rate>=0.90?'s-hi':rate>=0.65?'s-mid':'s-low';
+    html+=`<td class="${cls}">${rate.toFixed(2)}</td>`;
+  });
+  html+='</tr>';
+});
+tbl.innerHTML=html;
+
+document.addEventListener('keydown',e=>{if(e.key==='Enter')checkBonus();});
+</script>
+</body>
+</html>
